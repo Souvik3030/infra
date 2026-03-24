@@ -1,0 +1,15 @@
+# Create Network
+docker network crate devops-net
+# Create volumes for Jenkins and Nexus
+docker volume create jenkins_home
+docker volume create nexus_data
+
+# Run the nexus docker container
+docker run -d --name nexus --network devops-net -p 8081:8081 -v nexus_data:/nexus sonatype/nexus3
+
+password: 1cf991d1-4b9b-40d5-8ac4-3f087f535742, admin123
+
+# Run the Jenkins docker container
+docker run -d --name jenkins --network devops-net -p 8080:8080 -p 50000:50000 -v jenkins_home:/var/jenkins_home jenkins/jenkins:lts
+
+# Inside Jenkins, need to install node, npm, trivy
